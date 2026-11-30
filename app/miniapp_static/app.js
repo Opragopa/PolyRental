@@ -2601,7 +2601,7 @@
           actions.append(actionButton('Подтвердить получение оборудования', async () => {
             await workflowDialog('Получение оборудования', '<p>Подтвердите, что оборудование уже у вас.</p>', 'Подтвердить получение', null,
               async () => api(`/api/miniapp/admin/bookings/${order.id}/return-without-customer`, {method:'POST'}));
-          }, order.id, 'primary workflow-next'));
+          }, order.id, 'primary workflow-next handover-action'));
         }
         if (order.status === "confirmed") {
           if (order.customer_change_request?.status === "pending") { const note = document.createElement("p"); note.className="notice"; note.textContent="Клиент запросил изменения. Рассмотрите запрос до начала подготовки."; actions.append(note); }

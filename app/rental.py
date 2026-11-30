@@ -1561,7 +1561,7 @@ def transition(booking_id, action, actor_id, customer_id=None, actor_name="", *,
             raise ValueError("Заявка не найдена")
         if action == "return_inspection" and booking.status == "return_inspection" and customer_id is None:
             if operator_return:
-                _claim_stage(session, booking, actor_id, actor_name)
+                _claim_stage(session, booking, actor_id, actor_name, bypass_owner=True)
                 _confirm_physical_return(session, booking, actor_id, actor_name)
             return booking.status  # The customer's surrender already opened this cycle.
         if customer_id is not None and booking.status not in {"pending", "needs_changes", "confirmed"}:
@@ -1574,7 +1574,8 @@ def transition(booking_id, action, actor_id, customer_id=None, actor_name="", *,
         if customer_id is not None and actor_id != customer_id:
             raise PermissionError("Неверный участник действия")
         if customer_id is None:
-            _claim_stage(session, booking, actor_id, actor_name, bypass_owner=action in {"issued", "returned"})
+            _claim_stage(session, booking, actor_id, actor_name,
+                         bypass_owner=action in {"issued", "return_inspection", "returned"})
         if action == "confirmed":
             if not session.scalar(select(BookingLine.id).where(BookingLine.booking_id == booking.id,
                                                                 BookingLine.deleted_at.is_(None)).limit(1)):

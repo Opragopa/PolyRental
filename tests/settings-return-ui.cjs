@@ -166,18 +166,28 @@ async function centeredIcons(page,label) {
    await centeredIcons(page,`${width}/${style}/${theme}/customer`);
    assert.deepEqual(errors,[]);await page.close();
   }
-  {
-   const order=base('issued'),{page,errors}=await fixture(browser,{admin:true,order});let calls=0;
+  for (const surface of ['site','miniapp']) for (const status of ['issued','return_inspection']) {
+   const order={...base(status),assignee_id:200,assignee_name:'Denis Yablochkov'};
+   const {page,errors}=await fixture(browser,{admin:true,role:'operator',order,surface});let calls=0;
    await page.route('**/return-without-customer',r=>{calls++;order.status='return_inspection';order.handover.operator_return={actor_id:100,at:new Date().toISOString()};return r.fulfill({json:order});});
-   await page.getByRole('button',{name:'Подтвердить получение оборудования',exact:true}).click();
+   const receive=page.getByRole('button',{name:'Подтвердить получение оборудования',exact:true});
+   assert.equal(await receive.isEnabled(),true,`${surface}/${status}: another operator can receive`);
+   await receive.click();
    assert.equal(calls,0);
    const dialog=page.locator('.workflow-dialog');
    assert.match(await dialog.innerText(),/оборудование уже у вас/);
    await dialog.getByRole('button',{name:'Подтвердить получение',exact:true}).click();
+   await page.getByRole('button',{name:'Подтвердить получение оборудования',exact:true}).waitFor({state:'detached'});
    await page.getByRole('button',{name:'Завершить заявку',exact:true}).waitFor();
    assert.equal(calls,1);assert.equal(order.handover.returning_at,undefined);
    assert.match(await page.locator('.handover-progress').innerText(),/Сотрудник подтвердил фактический возврат/);
    assert.equal(await page.getByRole('button',{name:'Завершить заявку',exact:true}).isDisabled(),true);
+   assert.deepEqual(errors,[]);await page.close();
+  }
+  for (const surface of ['site','miniapp']) {
+   const order={...base('issued'),assignee_id:200,operation_lease:{actor_id:200,actor_name:'Другой сотрудник',expires_at:'2026-10-29T10:10:00Z'}};
+   const {page,errors}=await fixture(browser,{admin:true,role:'operator',order,surface});
+   assert.equal(await page.getByRole('button',{name:'Подтвердить получение оборудования',exact:true}).isDisabled(),true);
    assert.deepEqual(errors,[]);await page.close();
   }
   console.log(`Settings, centered icons and operator return (${engine.name()}): passed`);
