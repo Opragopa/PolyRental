@@ -13,6 +13,6 @@ API inbox дополнен полями `title`, `summary`, `kind`. Исходн
 - Снимки мобильной светлой и настольной тёмной панели просмотрены визуально. Предпросмотр: `artifacts/notification-panel/preview.png`.
 - Проверки синтаксиса JS/Python и `git diff --check` прошли.
 
-Обновлена только среда `polyrental-acceptance` штатным скриптом проверки изоляции. Бот и Mini App работают, БД healthy. `/health` отвечает 200, новый заголовок панели присутствует в HTML через локальный порт и `https://testing.cloudopragopa.online/miniapp`. Версия ресурсов рабочей копии и контейнера совпадает: `48cf0f4e9c088b4a`.
+Обновлена только среда `polyrental-acceptance` штатным скриптом проверки изоляции. Бот и Mini App работают, БД healthy. `/health` отвечает 200, новый заголовок панели присутствует в HTML через локальный порт и `https://acceptance.example.org/miniapp`. Версия ресурсов рабочей копии и контейнера совпадает: `48cf0f4e9c088b4a`.
 
 Реальный Telegram на телефоне не проверялся. Production не обновлялся.

@@ -16,3 +16,8 @@ tmp
 *.fig
 tools/telegram-qa
 templates/*.docx
+
+.DS_Store
+.playwright-cli
+output
+nginx/local
