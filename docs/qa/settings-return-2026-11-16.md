@@ -1,6 +1,6 @@
 # Настройки и приёмка без отметки клиента — 16.11.2026
 
-Изменения установлены только в `polyrental-acceptance`: бот `testrentoprabot`, Mini App `https://testing.cloudopragopa.online/miniapp`. Штатный `scripts/start-acceptance.ps1` проверил изоляцию перед пересборкой. Production не обновлялся.
+Изменения установлены только в `polyrental-acceptance`: бот `example_acceptance_bot`, Mini App `https://acceptance.example.org/miniapp`. Штатный `scripts/start-acceptance.ps1` проверил изоляцию перед пересборкой. Production не обновлялся.
 
 ## Поведение
 

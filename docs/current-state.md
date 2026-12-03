@@ -54,4 +54,4 @@
 
 Требующие решения задачи, включая точную политику прав оператора на загрузку фото, остаются в [ROADMAP](../ROADMAP.md). Старые отчёты фиксируют состояние на свою дату и не описывают текущую версию автоматически.
 
-Источники: [production 0.5.3](qa/production-0.5.3-2026-11-05.md), [объявление и Telegram Login](qa/production-0.5.3-announcement-2026-11-05.md), [переезд домена](domain-migration-opragopa.md), [CHANGELOG](../CHANGELOG.md).
+Источники: [production 0.5.3](qa/production-0.5.3-2026-11-05.md), [объявление и Telegram Login](qa/production-0.5.3-announcement-2026-11-05.md), [развёртывание](deployment.md), [CHANGELOG](../CHANGELOG.md).
