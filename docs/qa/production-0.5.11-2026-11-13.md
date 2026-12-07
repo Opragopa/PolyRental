@@ -1,6 +1,6 @@
 # Production 0.5.11 — 13.11.2026
 
-Выпущено в 17:22 МСК по запросу пользователя на основной `@PolyRental_bot` и `https://polyrental.opragopa.com`.
+Выпущено в 17:22 МСК по запросу пользователя на основной `@PolyRental_bot` и `https://rental.example.org`.
 
 ## Сборка
 
@@ -19,7 +19,7 @@
 - Переменные окружения перед переключением совпали с действующими production-контейнерами. PostgreSQL, Redis, Nginx и тестовый бот не пересоздавались.
 - Production-миграция достигла `20261113_46`. Локальный и публичный `/health`: `ok`, `0.5.11`.
 - 13 публичных JS/CSS сверены побайтово с принятым образом; HTML отдаётся с `no-store`, статика — с `no-cache`.
-- Оба контейнера работают, `RestartCount=0`. Telegram `getMe` подтвердил `PolyRental_bot`; меню открывает `https://polyrental.opragopa.com/miniapp?build=86d4ad57160e5396`.
+- Оба контейнера работают, `RestartCount=0`. Telegram `getMe` подтвердил `PolyRental_bot`; меню открывает `https://rental.example.org/miniapp?build=86d4ad57160e5396`.
 - Автопубликация объявления отключена; пост в канал не отправлялся. Проверки production не создавали заявок и не отправляли тестовых сообщений клиентам. Физический Telegram после выпуска автоматически не проверялся.
 
 Результаты проверок: `tmp/release-0511/production-result.json`, `tmp/release-0511/backup-result.json`.

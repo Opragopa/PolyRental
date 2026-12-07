@@ -92,7 +92,7 @@
 
 ### Автоматические проверки
 
-- Полный запуск: `docker compose --profile test run --rm -v C:/PROJECTS/PolyRental:/app test pytest -q`.
+- Полный запуск: `docker compose --profile test run --rm -v ${PWD}:/app test pytest -q`.
 - Последний результат: **43 passed, 1 warning in 7.73s**.
 - Предупреждение: устаревающий алиас BlockingPortal в зависимости Starlette/AnyIO; тесты проходят, версии зависимостей не менялись.
 - `node --check app/miniapp_static/app.js` — успешно.

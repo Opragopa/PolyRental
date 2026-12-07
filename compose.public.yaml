@@ -1,14 +1,11 @@
-# Добавьте этот файл к compose.yaml и compose.miniapp.yaml для Nginx и HTTPS.
-# Legacy container Nginx. Current production uses Windows Nginx;
-# see docs/domain-migration-opragopa.md. Not included in scripts/deploy.ps1.
+# Необязательный контейнерный HTTPS-прокси. Настройка: docs/deployment.md.
 services:
   nginx:
     image: nginx:1.28-alpine
     depends_on:
       - miniapp
     ports:
-      # Порты 80/443 в Windows уже заняты другим Nginx.
-      # На роутере: WAN 80 -> этот компьютер:8080, WAN 443 -> этот компьютер:8443.
+      # Внешние TCP 80/443 должны быть направлены на эти порты хоста.
       - "8080:80"
       - "8443:443"
     volumes:

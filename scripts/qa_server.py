@@ -1,7 +1,7 @@
 """Local browser QA on the isolated test DB; never load this from production.
 
 docker compose --profile test run --rm --service-ports \
-  -p 127.0.0.1:8001:8000 -v C:/PROJECTS/PolyRental:/app test python scripts/qa_server.py
+  -p 127.0.0.1:8001:8000 -v ${PWD}:/app test python scripts/qa_server.py
 """
 import base64
 import hashlib

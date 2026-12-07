@@ -1,14 +1,17 @@
 ﻿param(
     [Parameter(Mandatory = $true)]
     [ValidatePattern('^[^\s@]+@[^\s@]+\.[^\s@]+$')]
-    [string]$Email
+    [string]$Email,
+    [Parameter(Mandatory = $true)]
+    [ValidatePattern('^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$')]
+    [string]$Domain
 )
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $projectRoot
 
-$domain = 'polyrental.cloudopragopa.online'
+$domain = $Domain.ToLowerInvariant()
 $compose = @('compose', '-f', 'compose.yaml', '-f', 'compose.miniapp.yaml', '-f', 'compose.public.yaml')
 $activePath = Join-Path $projectRoot 'nginx\active.conf'
 $httpsPath = Join-Path $projectRoot 'nginx\miniapp-https.conf'
@@ -18,6 +21,10 @@ if (-not (Test-Path -LiteralPath $envPath)) { throw '.env не найден' }
 $resolved = Resolve-DnsName $domain -Type A -ErrorAction Stop
 if (-not ($resolved | Where-Object { $_.IPAddress })) { throw "Нет A-записи для $domain" }
 
+# Render the bootstrap template for this installation.
+$bootstrap = [IO.File]::ReadAllText($activePath).Replace('rental.example.org', $domain)
+[IO.File]::WriteAllText($activePath, $bootstrap, [Text.UTF8Encoding]::new($false))
+
 & docker @compose up -d db bot miniapp nginx
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось запустить Nginx' }
 
@@ -25,7 +32,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Не удалось запустить Nginx' 
 if ($LASTEXITCODE -ne 0) { throw 'Certbot не смог подтвердить домен. Проверьте DNS и доступность TCP-порта 80 извне.' }
 
 $original = [System.IO.File]::ReadAllBytes($activePath)
-[System.IO.File]::WriteAllBytes($activePath, [System.IO.File]::ReadAllBytes($httpsPath))
+$https = [IO.File]::ReadAllText($httpsPath).Replace('rental.example.org', $domain)
+[IO.File]::WriteAllText($activePath, $https, [Text.UTF8Encoding]::new($false))
 try {
     & docker @compose exec -T nginx nginx -t
     if ($LASTEXITCODE -ne 0) { throw 'Проверка конфигурации Nginx не прошла' }

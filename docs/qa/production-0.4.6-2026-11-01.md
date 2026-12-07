@@ -1,6 +1,6 @@
 # Production 0.4.6 · 01.11.2026
 
-Развёрнуто по разрешению пользователя. Публичный https://polyrental.cloudopragopa.online/health возвращает status=ok, version=0.4.6. Бот и Mini App используют один образ `polyrental-release:0.4.6-ce81fcfe11c4`.
+Развёрнуто по разрешению пользователя. Публичный https://legacy-rental.example.org/health возвращает status=ok, version=0.4.6. Бот и Mini App используют один образ `polyrental-release:0.4.6-ce81fcfe11c4`.
 
 ## Состав и воспроизводимость
 
@@ -9,14 +9,14 @@
 - Base commit: `6c9de4bb2d6f73a7476d1bf0bf39488dfe4118cd`.
 - Манифест исходников: `ce81fcfe11c4998913430eef027a3fc6c0621bb1200306f77729977400161a06`.
 - Образ: `sha256:b47d8dc7c9f72de190583a687977b36abacc9a7e96ac67ed3ff10ec1247d95e5`.
-- Снимок, manifest.json, compose.release.yaml, compose.rollback.yaml, pytest-image.xml: `C:\PROJECTS\PolyRental\tmp\release-046-20261101T164923Z`.
+- Снимок, manifest.json, compose.release.yaml, compose.rollback.yaml, pytest-image.xml: `./tmp\release-046-20261101T164923Z`.
 
 ## Подготовка и обновление
 
 - Финальная проверка собранного образа на отдельной polyrental_test: **255 passed**, 1 предупреждение Starlette/anyio, 160.27 s.
 - Рабочая БД была на 20261028_29. На восстановленной копии в db_test успешно применена полная цепочка до 20261101_34.
 - На восстановленной копии проверены расшифровка и SHA-256 всех 15 сохранённых документов.
-- Свежая зашифрованная резервная копия: `C:\PROJECTS\PolyRental\artifacts\backups\pre-046-20261101T165259Z.prbak`. Восстановление в db_test и сопоставление количества заявок, документов, ревизии и хешей документов прошли. Ключ не включён в отчёт или снимок исходников.
+- Свежая зашифрованная резервная копия: `./artifacts\backups\pre-046-20261101T165259Z.prbak`. Восстановление в db_test и сопоставление количества заявок, документов, ревизии и хешей документов прошли. Ключ не включён в отчёт или снимок исходников.
 - Сервисы бота и Mini App кратко остановлены, production мигрирована до 20261101_34, оба сервиса пересозданы на одном образе. PostgreSQL и Nginx не пересоздавались.
 - Созданная проверочная БД удалена после проверки.
 

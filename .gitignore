@@ -21,3 +21,9 @@ templates/*.docx
 !/.codex/agents/polyrental-layout.toml
 /tmp/
 /*.fig
+
+# OS files and local browser/document output
+.DS_Store
+/.playwright-cli/
+/output/
+/nginx/local/

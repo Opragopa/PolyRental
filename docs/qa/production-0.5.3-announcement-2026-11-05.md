@@ -25,11 +25,11 @@
 ## Telegram Login
 
 До настройки ответ `oauth.telegram.org/embed/PolyRental_bot` для origin
-`https://polyrental.opragopa.com` содержал `Bot domain invalid`, а для
+`https://rental.example.org` содержал `Bot domain invalid`, а для
 старого домена возвращал виджет. Страница сайта уже передавала правильные
 `PolyRental_bot` и callback нового домена.
 
-Пользователь сохранил `polyrental.opragopa.com` через `/setdomain` в
+Пользователь сохранил `rental.example.org` через `/setdomain` в
 BotFather. Повторная проверка нового origin: ошибки нет, Telegram
 возвращает кнопку входа. Полный вход реальным пользователем не выполнялся;
 открытую ранее страницу входа нужно обновить.
