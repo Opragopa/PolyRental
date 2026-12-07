@@ -190,7 +190,8 @@ async function checkWorkspace(page) {
 
 async function checkDesktopHighlights(page, surface) {
   await page.locator('#tab-orders').press('Enter');
-  await page.locator('#orders-content .customer-order-card').first().waitFor();
+  await page.locator('#orders-panel').waitFor();
+  await page.locator('#orders-content .customer-order-toggle').first().waitFor();
   const active = page.locator('#tab-orders');
   const idle = page.locator('#tab-new');
   for (const width of [769, 1440]) {
@@ -494,8 +495,9 @@ async function checkCatalogSkeleton(browser, surface) {
       await checkLandscapeCatalog(page);
       await page.locator('[data-mode="orders"]').click();
       await checkWorkspace(page);
-      await checkDesktopHighlights(page, surface);
       await page.close();
+      const highlights = await catalogPage(browser, surface);
+      try { await checkDesktopHighlights(highlights, surface); } finally { await highlights.close(); }
     }
     await checkCalendar(browser);
     await checkLayoutMotion(browser);
